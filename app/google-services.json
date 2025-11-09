@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "682225607797",
+    "project_id": "gymapp-cef12",
+    "storage_bucket": "gymapp-cef12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:682225607797:android:a68a0fbe9f7f9db379043c",
+        "android_client_info": {
+          "package_name": "com.example.sixpackgym"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5Mj3l4YepTGvMahK27haqSVwdDLeqkVw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
