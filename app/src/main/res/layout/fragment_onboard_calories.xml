@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillViewport="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="28dp">
+
+        <ImageView
+            android:id="@+id/imgCalories"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:contentDescription="Calories"
+            android:src="@drawable/ic_graph"
+            android:adjustViewBounds="true" />
+
+        <TextView
+            android:id="@+id/tvCaloriesTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Count Your Calories"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:textColor="#111111" />
+
+        <TextView
+            android:id="@+id/tvCaloriesDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Monitor daily intake, log meals quickly and stay on top of your nutrition."
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:textColor="#666666" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillViewport="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="28dp">
+
+        <ImageView
+            android:id="@+id/imgBmi"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:contentDescription="BMI"
+            android:src="@drawable/ic_graph"
+            android:adjustViewBounds="true" />
+
+        <TextView
+            android:id="@+id/tvBmiTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Track Your Progress"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:textColor="#111111" />
+
+        <TextView
+            android:id="@+id/tvBmiDesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Measure BMI, set realistic goals and watch your personal growth over time."
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            android:textColor="#666666" />
+
+        <Button
+            android:id="@+id/btnGetStarted"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:text="Get Started"
+            android:textAllCaps="false"
+            android:backgroundTint="#000000"
+            android:textColor="@android:color/white"
+            android:stateListAnimator="@null" />
+
+    </LinearLayout>
+</ScrollView>

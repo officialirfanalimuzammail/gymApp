@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:layout_gravity="center_vertical">
+
+        <!-- Welcome Text -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:text="WELCOME"
+            android:textColor="#000000"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text="We are here to assist you."
+            android:textColor="#777777"
+            android:textSize="14sp" />
+
+
+        <!-- gym name -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputGymLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            app:boxBackgroundMode="outline"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:startIconDrawable="@drawable/ic_person"
+            app:counterMaxLength="11"
+            app:hintTextAppearance="@style/TextAppearance.MaterialComponents.Body1">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etGymname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="abcdefghijklmnopqrstuvwxyz "
+                android:hint="Enter Gym Name"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="20"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- owner name -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputOwnerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            app:boxBackgroundMode="outline"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:startIconDrawable="@drawable/ic_person"
+            app:counterMaxLength="11"
+            app:hintTextAppearance="@style/TextAppearance.MaterialComponents.Body1">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etOwnername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="abcdefghijklmnopqrstuvwxyz "
+                android:hint="Enter Gym Address"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="20"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- gym name -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputAddressLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            app:boxBackgroundMode="outline"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:startIconDrawable="@drawable/ic_person"
+            app:counterMaxLength="11"
+            app:hintTextAppearance="@style/TextAppearance.MaterialComponents.Body1">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etGymAddress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits=" abcdefghijklmnopqrstuvwxyz"
+                android:hint="Enter Gym Name"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLength="20"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- Create Button -->
+        <Button
+            android:id="@+id/btnCreate"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Create"
+            android:backgroundTint="#D7FB65"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

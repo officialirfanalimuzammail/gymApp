@@ -49,7 +49,7 @@ public class ForgetPasswordActivity extends AppCompatActivity {
 
         prefs = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
 
-        etPhone = findViewById(R.id.etPhone);
+        etPhone = findViewById(R.id.etGymname);
         btnReset = findViewById(R.id.btnReset);
         tvBackToLogin = findViewById(R.id.tvBackToLogin);
 

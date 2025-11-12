@@ -31,7 +31,7 @@
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Six Pack Gym"
+            android:text="Gym Solutions"
             android:textColor="#000000"
             android:textSize="24sp"
             android:textStyle="bold"
