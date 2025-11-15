@@ -77,34 +77,39 @@
                 android:inputType="textPassword"
                 android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Gym Owner Section -->
-        <LinearLayout
+        <!-- Select Gym -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/inputGymLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_marginTop="16dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="#64DD17"
+            app:startIconDrawable="@drawable/ic_fitness_center"
+            app:endIconMode="dropdown_menu"
+            android:hint="Select Your Gym">
 
-            <CheckBox
-                android:id="@+id/cbGymOwner"
-                android:layout_width="wrap_content"
+            <AutoCompleteTextView
+                android:id="@+id/gymSpinner"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Are you a Gym Owner?"
+                android:entries="@array/gym_list"
+                android:inputType="none"
+                android:focusable="true"
+                android:clickable="true"
+                android:cursorVisible="false"
                 android:textColor="@android:color/black"
-                android:textSize="14sp" />
+                android:textColorHint="#888888"
+                android:drawablePadding="8dp"
+                android:paddingVertical="12dp"
+                android:paddingStart="8dp"
+                android:textSize="16sp"
+                android:background="@null" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-            <TextView
-                android:id="@+id/tvCreateGym"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=" Create Gym Account"
-                android:textStyle="bold"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="14sp"
-                android:layout_marginStart="4dp"
-                android:background="?attr/selectableItemBackgroundBorderless" />
-        </LinearLayout>
+        <!-- Gym Owner Section -->
 
         <!-- OTP Section (hidden until OTP sent) -->
         <LinearLayout
@@ -166,7 +171,32 @@
             android:textStyle="bold"
             android:layout_marginTop="16dp"
             android:enabled="false" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <CheckBox
+                android:id="@+id/cbGymOwner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Are you a Gym Owner?"
+                android:textColor="@android:color/black"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvCreateGym"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:text=" Create Gym Account"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
         <!-- Already have account -->
         <TextView
             android:id="@+id/tvLogin"

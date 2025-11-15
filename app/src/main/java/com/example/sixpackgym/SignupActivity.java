@@ -13,6 +13,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Random;
 import java.util.regex.Pattern;
@@ -29,6 +31,8 @@ public class SignupActivity extends AppCompatActivity {
     private ProgressDialog progressDialog;
 
     private String generatedOtp = "";
+    private DatabaseReference gymRef;
+
 
     // Password validation pattern (8+ chars, one upper, one lower, one digit, one special)
     private static final Pattern PASSWORD_PATTERN =
@@ -40,9 +44,34 @@ public class SignupActivity extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
 
         mAuth = FirebaseAuth.getInstance();
+        gymRef = FirebaseDatabase.getInstance().getReference("gym");
         progressDialog = new ProgressDialog(this);
         progressDialog.setMessage("Creating your account...");
         progressDialog.setCancelable(false);
+        // Reference to AutoCompleteTextView
+        AutoCompleteTextView gymSpinner = findViewById(R.id.gymSpinner);
+
+        // Dummy gym list
+        String[] gyms = {
+                "Six Pack Gym",
+                "Iron Paradise",
+                "Gold Muscle Club",
+                "Power Zone Fitness",
+                "Alpha Strength Hub"
+        };
+
+        // Create adapter
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_dropdown_item_1line,
+                gyms
+        );
+
+        // Attach adapter
+        gymSpinner.setAdapter(adapter);
+
+        // Optional: always show dropdown when clicked
+        gymSpinner.setOnClickListener(v -> gymSpinner.showDropDown());
 
         bindViews();
         setupListeners();
@@ -134,9 +163,20 @@ public class SignupActivity extends AppCompatActivity {
 
     // Firebase registration after validations
     private void validateAndSignUp() {
+
+        String gymName = ((AutoCompleteTextView) findViewById(R.id.gymSpinner))
+                .getText().toString().trim();
+
         String phone = etPhone.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
+        // Gym name required
+        if (TextUtils.isEmpty(gymName)) {
+            Toast.makeText(this, "Please select your Gym", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Phone
         if (TextUtils.isEmpty(phone)) {
             setFieldErrorAndFocus(etPhone, "Phone number is required");
             return;
@@ -146,37 +186,70 @@ public class SignupActivity extends AppCompatActivity {
             return;
         }
 
+        // Password
         if (TextUtils.isEmpty(password)) {
             setFieldErrorAndFocus(etPassword, "Password is required");
             return;
         }
         if (!PASSWORD_PATTERN.matcher(password).matches()) {
-            setFieldErrorAndFocus(etPassword, "Password must be 8+ chars and include uppercase, lowercase, digit and special symbol");
+            setFieldErrorAndFocus(etPassword,
+                    "Password must be 8+ chars with uppercase, lowercase, digit & special character");
             return;
         }
 
+        // Must verify OTP first
         if (!btnSignUp.isEnabled()) {
-            Toast.makeText(this, "Please verify your phone number first (OTP).", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please verify OTP first", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // ✅ Create user in Firebase
         progressDialog.show();
+
         String email = phone + "@sixpackgym.app"; // synthetic email
+
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
+
                     if (task.isSuccessful()) {
-                        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent(SignupActivity.this, LoginActivity.class);
-                        intent.putExtra("prefill_phone", phone);
-                        intent.putExtra("prefill_password", password);
-                        startActivity(intent);
-                        finish();
+
+                        // Create user object
+                        UserModel user = new UserModel(
+                                phone,
+                                password,
+                                System.currentTimeMillis()
+                        );
+
+                        // Save to database
+                        gymRef.child(gymName).child(phone)
+                                .setValue(user)
+                                .addOnCompleteListener(dbTask -> {
+                                    if (dbTask.isSuccessful()) {
+
+                                        Toast.makeText(this,
+                                                "Account created & gym data saved!",
+                                                Toast.LENGTH_SHORT).show();
+
+                                        Intent intent = new Intent(SignupActivity.this,
+                                                LoginActivity.class);
+                                        intent.putExtra("prefill_phone", phone);
+                                        intent.putExtra("prefill_password", password);
+                                        startActivity(intent);
+                                        finish();
+
+                                    } else {
+                                        Toast.makeText(this,
+                                                "Database error: " + dbTask.getException(),
+                                                Toast.LENGTH_LONG).show();
+                                    }
+                                });
+
                     } else {
-                        Toast.makeText(this, "Signup failed: " +
-                                        (task.getException() != null ? task.getException().getMessage() : "Unknown error"),
-                                Toast.LENGTH_LONG).show();
+                        Toast.makeText(this,
+                                        "Signup failed: " +
+                                                task.getException().getMessage(),
+                                        Toast.LENGTH_LONG)
+                                .show();
                     }
                 });
     }
